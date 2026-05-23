@@ -15,7 +15,17 @@ correlation:
 idempotency:
   required: true
   key: "(define per use-case: event_id / hash(payload) / external id)"
-  storage: "(KV/DB/object-store)"
+  storage: postgres
+  postgres:
+    host: 127.0.0.1
+    port: 55432
+    database: n8n_blueprints
+    user: n8n
+    password: n8n
+    tables:
+      idempotency: idempotency_keys
+      audit: audit_events
+      dlq: dlq_events
 
 audit:
   required: true

@@ -31,3 +31,8 @@ Each blueprint must include:
   - key definition
   - storage location
   - replay behavior
+
+## Default demo storage
+
+- Default storage for examples: **Postgres** (via `infra/postgres/`).
+- You can swap it for Redis/SQLite, but the manifests assume Postgres by default.
