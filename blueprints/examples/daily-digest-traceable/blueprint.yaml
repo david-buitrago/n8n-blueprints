@@ -1,0 +1,38 @@
+name: EX-daily-digest-traceable
+kind: example
+description: Daily digest compiled from sources with traceability + audit entries
+
+inputs:
+  - source_items
+
+outputs:
+  - digest
+
+correlation:
+  header: x-correlation-id
+  fallback: generate
+
+idempotency:
+  required: true
+  key: "(define per use-case: event_id / hash(payload) / external id)"
+  storage: "(KV/DB/object-store)"
+
+audit:
+  required: true
+  event_schema:
+    fields: [timestamp, correlation_id, workflow, step, status, duration_ms, error_class]
+
+error_handling:
+  strategy: "DLQ + optional notification"
+
+failure_modes:
+  - duplicate_event
+  - downstream_unavailable
+  - invalid_payload
+
+operations:
+  replay:
+    supported: true
+    notes: "Replay is safe if idempotency key guards side effects."
+  runbook:
+    link: README.md
