@@ -1,0 +1,18 @@
+name: idempotency-pattern
+kind: pattern
+description: Template for idempotent workflow design (dedupe + replay safe).
+inputs:
+  - event_id
+  - payload
+outputs:
+  - status
+idempotency:
+  key: event_id
+  storage: "(choose: DB / KV / n8n static data / external service)"
+failure_modes:
+  - duplicate_event
+  - partial_side_effect
+operations:
+  replay:
+    supported: true
+    notes: "Ensure side effects are guarded by idempotency key checks."
